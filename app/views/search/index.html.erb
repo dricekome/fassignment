@@ -1,0 +1,16 @@
+<h1>検索結果</h1>
+
+<%= form_with url: search_index_path, method: :get, local: true do %>
+  キーワード <%= text_field_tag :keyword, params[:keyword] %>
+  <%= submit_tag "検索" %>
+<% end %>
+
+<% if @shops.present? %>
+  <ul>
+    <% @shops.each do |shop| %>
+      <li><%= shop["name"] %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>結果が見つかりませんでした。</p>
+<% end %>
