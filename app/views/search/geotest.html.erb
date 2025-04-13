@@ -1,0 +1,25 @@
+<h2>近くのお店検索機能</h2>
+
+<form action="/search/geotest" method="get" data-controller="geotest">
+  <input type="hidden" name="lat" data-geotest-target="latInput">
+  <input type="hidden" name="lng" data-geotest-target="lngInput">
+  <button type="submit">近くのお店を探す</button>
+</form>
+
+<!-- 店舗情報が返ってきたら検索結果を表示する -->
+<% if @shops.present? %>
+  <ul>
+    <% @shops.each do |shop| %>
+      <li>
+        <strong><%= shop["name"] %></strong><br>
+        <img src="<%= shop["logo_image"] %>" width="100"><br>
+        <%= shop["address"] %><br>
+        <%= shop["catch"] %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>近くのお店が見つかりませんでした。</p>
+<% end %>
+
+

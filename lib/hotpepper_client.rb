@@ -1,11 +1,11 @@
 # lib/hotpepper_client.rb
 require 'httparty'
-require 'json' # ← ここを追加！
+require 'json' 
 
 class HotpepperClient
   include HTTParty
   base_uri 'https://webservice.recruit.co.jp/hotpepper'
-
+  #キーワードから店舗を検索する
   def self.search(keyword)
     response = get('/gourmet/v1/', query: {
       key: ENV['HOTPEPPER_API_KEY'],
@@ -18,5 +18,23 @@ class HotpepperClient
 
     json = JSON.parse(response.body)
     json.dig("results", "shop") || []
+  end
+  #位置情報から店舗を検索する
+  def self.search_by_location(lat, lng)
+    response = get('/gourmet/v1/', query: {
+      key: ENV['HOTPEPPER_API_KEY'],
+      lat: lat,     # 緯度
+      lng: lng,     # 経度
+      range: 3,     # 検索範囲/半径(1=約300m、2=約500m、3=約1000m、4=約2000m、5=約3000m)
+      count: 10,    #最大の表示件数
+      format: 'json'
+    })
+  
+    # デバッグ出力
+    puts "レスポンスコード: #{response.code}"
+    puts "レスポンスボディ: #{response.body}"
+  
+    json = JSON.parse(response.body)
+    json
   end
 end
