@@ -1,6 +1,7 @@
 # lib/hotpepper_client.rb
 require 'httparty'
-require 'json' 
+require 'json' # ← ここを追加！
+
 class HotpepperClient
   include HTTParty
   base_uri 'https://webservice.recruit.co.jp/hotpepper'

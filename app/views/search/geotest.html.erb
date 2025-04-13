@@ -1,0 +1,22 @@
+<div data-controller="geotest">
+  <button data-action="click->geotest#getLocation" class="btn btn-outline-primary btn-lg">
+    現在位置を取得する
+  </button>
+  <p>緯度：<span data-geotest-target="latitude">???</span></p>
+  <p>経度：<span data-geotest-target="longitude">???</span></p>
+</div>
+<form id="geo-form" action="/search/geotest" method="get">
+    <input type="hidden" name="lat" data-geotest-target="latInput">
+    <input type="hidden" name="lng" data-geotest-target="lngInput">
+    <button type="submit" class="btn btn-success mt-3">近くのお店を探す</button>
+</form>
+
+<% if @shops.present? %>
+  <ul>
+    <% @shops.each do |shop| %>
+      <li><%= shop["name"] %>（<%= shop["address"] %>）</li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>近くのお店が見つかりませんでした。</p>
+<% end %>
