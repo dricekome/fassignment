@@ -1,6 +1,18 @@
 <h2>近くのお店検索機能</h2>
 
 <form action="/search/geotest" method="get" data-controller="geotest">
+  <label for="range">半径選択:</label>
+  <select name="range" id="range">
+    <option value"0">検索範囲の選択（半径）</option>
+    <option value="1" <%= "selected" if params[:range] == "1" %>>300m</option>
+    <option value="2" <%= "selected" if params[:range] == "2" %>>500m</option>
+    <option value="3" <%= "selected" if params[:range] == "3" %>>1000m</option>
+    <option value="4" <%= "selected" if params[:range] == "4" %>>2000m</option>
+    <option value="5" <%= "selected" if params[:range] == "5" %>>3000m</option>
+  </select>
+  <!--<input type="text" name="len" value="<%= params[:len] || '表示件数(通常10件)' %>">-->
+  <input type="text" name="len" placeholder="表示件数（未指定なら10件）" value="<%= params[:len] %>">
+
   <input type="hidden" name="lat" data-geotest-target="latInput">
   <input type="hidden" name="lng" data-geotest-target="lngInput">
   <button type="submit">近くのお店を探す</button>
