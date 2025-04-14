@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
+  root to:'search#geotest'
   get '/search', to: 'search#index'
   get "search/index"
   get 'search/geotest', to: 'search#geotest'
+  
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
