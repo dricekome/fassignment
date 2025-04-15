@@ -1,7 +1,8 @@
-#<h1>検索結果</h1>
+<!--<h1>検索結果</h1>-->
 
 <%= form_with url: search_index_path, method: :get, local: true do %>
   キーワード <%= text_field_tag :keyword, params[:keyword] %>
+  <input type="text" name="len" placeholder="表示件数（未指定10件）" value="<%= params[:len] %>">
   <%= submit_tag "検索" %>
 <% end %>
 
@@ -9,8 +10,15 @@
   <ul>
     <% @shops.each do |shop| %>
       <li><%= shop["name"] %></li>
+      <!--<a href=/search/index?keyword= <%=["name"]%>><%= shop["name"]%></a>-->
+      <a href="/search/index?keyword=<%= URI.encode_www_form_component(shop["name"]) %>"><%= shop["name"] %></a>
+
     <% end %>
   </ul>
 <% else %>
   <p>結果が見つかりませんでした。</p>
 <% end %>
+
+<p>
+<a href=/search/geotest>位置情報検索はこちら</a>
+</p>

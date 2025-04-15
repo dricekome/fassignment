@@ -11,7 +11,7 @@
     <option value="5" <%= "selected" if params[:range] == "5" %>>3000m</option>
   </select>
   <!--<input type="text" name="len" value="<%= params[:len] || '表示件数(通常10件)' %>">-->
-  <input type="text" name="len" placeholder="表示件数（未指定なら10件）" value="<%= params[:len] %>">
+  <input type="text" name="len" placeholder="表示件数（未指定10件）" value="<%= params[:len] %>">
 
   <input type="hidden" name="lat" data-geotest-target="latInput">
   <input type="hidden" name="lng" data-geotest-target="lngInput">
@@ -34,4 +34,6 @@
   <p>近くのお店が見つかりませんでした。</p>
 <% end %>
 
-
+<p>
+  <a href=/search/index>top</a>
+</p>

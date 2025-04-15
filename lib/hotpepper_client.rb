@@ -6,15 +6,16 @@ class HotpepperClient
   include HTTParty
   base_uri 'https://webservice.recruit.co.jp/hotpepper'
   #キーワードから店舗を検索する
-  def self.search(keyword)
+  def self.search(keyword,len)
     response = get('/gourmet/v1/', query: {
       key: ENV['HOTPEPPER_API_KEY'],
       keyword: keyword,
+      count: len,
       format: 'json'
     })
 
-    puts response.code
-    puts response.body
+    #puts response.code
+    #puts response.body
 
     json = JSON.parse(response.body)
     json.dig("results", "shop") || []
