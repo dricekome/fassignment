@@ -1,0 +1,14 @@
+<h1><%= @shop["name"] %></h1>
+
+<p><strong>住所:</strong> <%= @shop["address"] %></p>
+<p><strong>営業時間:</strong> <%= @shop["open"] %></p>
+<p><strong>アクセス:</strong> <%= @shop["access"] %></p>
+<p><strong>お店から:</strong> <%= @shop["catch"] %></p>
+
+<% if @shop["photo"] && @shop["photo"]["pc"] %>
+  <img src="<%= @shop["photo"]["pc"]["l"] %>" alt="店舗画像" width="300">
+<% end %>
+
+<p>
+  <a href="javascript:history.back()" class="btn btn-secondary">← 検索結果に戻る</a>
+</p>

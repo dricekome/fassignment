@@ -1,0 +1,22 @@
+<%# app/views/kaminari/_paginator.html.erb %>
+<ul class="pagination-3">
+  <% if paginator.prev_page %>
+    <li><%= link_to '«', url_for(page: paginator.prev_page) %></li>
+  <% end %>
+
+  <% paginator.each_page do |page| %>
+    <% if page %>
+      <% if page == current_page %>
+        <li class="current"><a><%= page %></a></li>
+      <% else %>
+        <li><%= link_to page, url_for(page: page) %></li>
+      <% end %>
+    <% else %>
+      <li><a>…</a></li>
+    <% end %>
+  <% end %>
+
+  <% if paginator.next_page %>
+    <li><%= link_to '»', url_for(page: paginator.next_page) %></li>
+  <% end %>
+</ul>

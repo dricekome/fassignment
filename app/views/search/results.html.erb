@@ -1,0 +1,26 @@
+<h1>検索結果</h1>
+
+<% if @shops.present? %>
+  <p><%= @shops.size %>件見つかりました。</p>
+  <ul class="shop-list">
+    <% @shops.each do |shop| %>
+      <li>
+        <strong><%= link_to shop["name"], search_info_path(shop["id"]) %></strong><br>
+        アクセス: <%= shop["access"] %><br>
+        <% if shop["photo"] && shop["photo"]["pc"] %>
+          <img src="<%= shop["photo"]["pc"]["l"] %>" alt="店舗画像" width="150">
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+<!-- <%= paginate @shops, theme: 'custom' %> -->
+<%= paginate @shops %>
+
+<% else %>
+  <p>近くのお店が見つかりませんでした。</p>
+<% end %>
+
+<p>
+  <a href="javascript:history.back()" class="btn btn-secondary">← 検索画面に戻る</a>
+</p>

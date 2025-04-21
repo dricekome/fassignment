@@ -38,4 +38,17 @@ class HotpepperClient
     json = JSON.parse(response.body)
     json
   end
+
+  #店舗詳細ページ
+  def self.fetch_shop_by_id(id)
+    #puts "hotpepper_clientが受け取ったid: #{id}"
+    response = get('/gourmet/v1/', query: {
+      key: ENV['HOTPEPPER_API_KEY'],
+      id: id,
+      format: 'json'
+    })
+    parsed = JSON.parse(response.body)
+    parsed["results"]["shop"] || []
+  end
+  
 end

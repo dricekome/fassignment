@@ -1,0 +1,37 @@
+<h2>近くのお店検索機能</h2>
+<div class="search-form">
+  <form action="<%= search_results_path %>" method="get" data-controller="geosearch">
+    <label for="range">半径選択:</label>
+    <select name="range" id="range">
+      <option value"0">検索範囲の選択（半径）</option>
+      <option value="1" <%= "selected" if params[:range] == "1" %>>300m</option>
+      <option value="2" <%= "selected" if params[:range] == "2" %>>500m</option>
+      <option value="3" <%= "selected" if params[:range] == "3" %>>1000m</option>
+      <option value="4" <%= "selected" if params[:range] == "4" %>>2000m</option>
+      <option value="5" <%= "selected" if params[:range] == "5" %>>3000m</option>
+    </select>
+    <!--<input type="text" name="len" value="<%= params[:len] || '表示件数(通常10件)' %>">-->
+    <input type="text" name="len" placeholder="表示件数（未指定10件）" value="<%= params[:len] %>">
+
+    <input type="hidden" name="lat" data-geosearch-target="latInput">
+    <input type="hidden" name="lng" data-geosearch-target="lngInput">
+    <button type="submit">近くのお店を探す</button>
+  </form>
+</div>
+
+<!-- 店舗情報が返ってきたら検索結果を表示する -->
+<!--<% if @shops.present? %>
+  <ul>
+    <% @shops.each do |shop| %>
+      <li>
+        <strong><%= shop["name"] %></strong><br>
+        <img src="<%= shop["logo_image"] %>" width="100"><br>
+        <%= shop["address"] %><br>
+        <%= shop["catch"] %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>近くのお店が見つかりませんでした。</p>
+<% end %>-->
+
