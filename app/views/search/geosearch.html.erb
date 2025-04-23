@@ -10,8 +10,10 @@
       <option value="4" <%= "selected" if params[:range] == "4" %>>2000m</option>
       <option value="5" <%= "selected" if params[:range] == "5" %>>3000m</option>
     </select>
+    <label for="keyword">キーワード検索:</label>
+    <input type="text" name="keyword" id="keyword" value="<%= params[:keyword] %>">
     <!--<input type="text" name="len" value="<%= params[:len] || '表示件数(通常10件)' %>">-->
-    <input type="text" name="len" placeholder="表示件数（未指定10件）" value="<%= params[:len] %>">
+    <!--<input type="text" name="len" placeholder="表示件数（未指定10件）" value="<%= params[:len] %>">-->
 
     <input type="hidden" name="lat" data-geosearch-target="latInput">
     <input type="hidden" name="lng" data-geosearch-target="lngInput">

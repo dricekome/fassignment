@@ -1,18 +1,27 @@
 <!--<h1>検索結果</h1>-->
+<form action="<%= search_index_path %>" method="get" data-controller="index">
 
-<%= form_with url: search_index_path, method: :get, local: true do %>
-  キーワード <%= text_field_tag :keyword, params[:keyword] %>
-  <input type="text" name="len" placeholder="表示件数（未指定10件）" value="<%= params[:len] %>">
-  <%= submit_tag "検索" %>
-<% end %>
+
+  <!-- キーワード検索用の入力欄 -->
+  <label for="keyword">キーワード検索:</label>
+  <input type="text" name="keyword" id="keyword" value="<%= params[:keyword] %>">
+
+  <!-- 送信ボタン -->
+  <button type="submit">検索する</button>
+</form>
+
 
 <% if @shops.present? %>
+<p><%= @shops.size %>件見つかりました。</p>
   <ul>
-    <% @shops.each do |shop| %>
-      <li><%= shop["name"] %></li>
-      <!--<a href=/search/index?keyword= <%=["name"]%>><%= shop["name"]%></a>-->
-      <a href="/search/index?keyword=<%= URI.encode_www_form_component(shop["name"]) %>"><%= shop["name"] %></a>
-
+     <% @shops.each do |shop| %>
+      <li>
+        <strong><%= link_to shop["name"], search_info_path(shop["id"]) %></strong><br>
+        アクセス: <%= shop["access"] %><br>
+        <% if shop["photo"] && shop["photo"]["pc"] %>
+          <img src="<%= shop["photo"]["pc"]["l"] %>" alt="店舗画像" width="150">
+        <% end %>
+      </li>
     <% end %>
   </ul>
 <% else %>
