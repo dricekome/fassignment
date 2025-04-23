@@ -1,0 +1,27 @@
+<h1>検索結果</h1>
+<a href=/search/geosearch class="btn btn-secondary">← 検索画面に戻る</a>
+<% if @shops.present? %>
+  <p><%= @total_results %>件見つかりました。</p>
+  <ul class="shop-list">
+    <% @shops.each do |shop| %>
+      <li>
+        <strong><%= link_to shop["name"], search_info_path(shop["id"]) %></strong><br>
+        距離: <%= shop["distance"] %> km<br>
+        <%= shop["access"] %><br>
+        <% if shop["photo"] && shop["photo"]["pc"] %>
+          <img src="<%= shop["photo"]["pc"]["l"] %>" alt="店舗画像" width="300">
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+<%= paginate @shops, outer_window: 0, inner_window: 2 %>
+
+
+<% else %>
+  <p>近くのお店が見つかりませんでした。</p>
+<% end %>
+
+<p>
+  <a href=/search/geosearch class="btn btn-secondary">← 検索画面に戻る</a>
+</p>

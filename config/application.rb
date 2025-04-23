@@ -24,5 +24,6 @@ module Fassignment
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+    Dotenv::Railtie.load if defined?(Dotenv)
   end
 end

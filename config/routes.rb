@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
-  get '/search', to: 'search#index'
-  get "search/index"
+  root to:'search#geosearch'
+  get '/search', to: 'search#index' #キーワード検索画面
+  get 'search/index', to: 'search#index'
+  get 'search/geosearch', to: 'search#geosearch'#位置情報検索画面
+  get 'search/results', to:'search#results', as: 'search_results'
+  get 'search/info/:id', to:'search#info', as:'search_info'
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

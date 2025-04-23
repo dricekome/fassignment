@@ -65,6 +65,6 @@ group :test do
 end
 
 gem 'httparty'
-
-
+#ページング用Gem
+gem 'kaminari'
 
