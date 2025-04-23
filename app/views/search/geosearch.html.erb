@@ -1,6 +1,9 @@
-<h2>近くのお店検索機能</h2>
-<div class="search-form">
-  <form action="<%= search_results_path %>" method="get" data-controller="geosearch">
+<h2>ぐるグル</h2>
+
+
+<div class="search-form" data-controller="geosearch">
+  <form action="<%= search_results_path %>" method="get">
+  <h2 style="text-align:center">近くのお店検索</h2>
     <label for="range">半径選択:</label>
     <select name="range" id="range">
       <option value"0">検索範囲の選択（半径）</option>
@@ -21,6 +24,26 @@
   </form>
 </div>
 
+
+<!-- 現在地を中心にGoogleMapを表示 -->
+<!--<div id="map" style="width: 100%; height: 1200px; margin-bottom: 1rem;"></div>-->
+<!-- ここに追加 -->
+<!--<div id="map" style="width: 100%; height: 400px;"></div>
+
+<script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&callback=initMap">
+</script>
+
+<script>
+  function initMap() {
+    const map = new google.maps.Map(document.getElementById("map"), {
+      center: { lat: 35.681236, lng: 139.767125 }, // 東京駅
+      zoom: 15,
+    });
+  }
+</script>-->
+
+
 <!-- 店舗情報が返ってきたら検索結果を表示する -->
 <!--<% if @shops.present? %>
   <ul>
@@ -37,3 +60,34 @@
   <p>近くのお店が見つかりませんでした。</p>
 <% end %>-->
 
+<script async defer
+  src="https://maps.googleapis.com/maps/api/js?key=<%= ENV['GOOGLE_MAPS_API_KEY'] %>">
+</script>
+
+
+
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Google Map Test</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  </head>
+  <body>
+    <div id="map" style="width: 100%; height: 400px;"></div>
+
+    <script>
+      function initMap() {
+        const map = new google.maps.Map(document.getElementById("map"), {
+          center: { lat: 35.681236, lng: 139.767125 },
+          zoom: 15
+        });
+      }
+    </script>
+
+    <script async defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBvYrlExRpGXQuqdtzZ8yUf_X13VLz52_Q&callback=initMap">
+    </script>
+  </body>
+</html>

@@ -40,7 +40,7 @@ class HotpepperClient
   end
 #ページネーション対応
 def self.search_by_location(lat, lng, range, keyword, len = 10, start = 1)
-  puts"稼働"
+  #puts"稼働"
   response = get('/gourmet/v1/', query: {
     key: ENV['HOTPEPPER_API_KEY'],
     lat: lat,
