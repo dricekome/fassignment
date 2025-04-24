@@ -26,22 +26,7 @@
 
 
 <!-- 現在地を中心にGoogleMapを表示 -->
-<!--<div id="map" style="width: 100%; height: 1200px; margin-bottom: 1rem;"></div>-->
-<!-- ここに追加 -->
-<!--<div id="map" style="width: 100%; height: 400px;"></div>
-
-<script async defer
-  src="https://maps.googleapis.com/maps/api/js?key=<%= ENV["GOOGLE_MAPS_API_KEY"] %>&callback=initMap">
-</script>
-
-<script>
-  function initMap() {
-    const map = new google.maps.Map(document.getElementById("map"), {
-      center: { lat: 35.681236, lng: 139.767125 }, // 東京駅
-      zoom: 15,
-    });
-  }
-</script>-->
+<div id="map" style="width: 100%; height: 1200px; margin-bottom: 1rem;"></div>
 
 
 <!-- 店舗情報が返ってきたら検索結果を表示する -->
@@ -65,29 +50,3 @@
 </script>
 
 
-
-
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Google Map Test</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  </head>
-  <body>
-    <div id="map" style="width: 100%; height: 400px;"></div>
-
-    <script>
-      function initMap() {
-        const map = new google.maps.Map(document.getElementById("map"), {
-          center: { lat: 35.681236, lng: 139.767125 },
-          zoom: 15
-        });
-      }
-    </script>
-
-    <script async defer
-      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBvYrlExRpGXQuqdtzZ8yUf_X13VLz52_Q&callback=initMap">
-    </script>
-  </body>
-</html>

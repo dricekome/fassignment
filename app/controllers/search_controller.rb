@@ -1,8 +1,7 @@
 class SearchController < ApplicationController
   def index
-    puts "ﾄﾝだよ！"
     keyword = params[:keyword]
-    puts "受け取ったキーワード:#{keyword}"
+    #puts "受け取ったキーワード:#{keyword}"
     if params[:keyword].present?
       response = HotpepperClient.search(params[:keyword])
       @shops = response["results"]["shop"] || []
@@ -62,9 +61,9 @@ class SearchController < ApplicationController
 
   def info
     shop_id = params[:id]
-    puts "受け取ったid: #{shop_id}"
+    #puts "受け取ったid: #{shop_id}"
     shop_data = HotpepperClient.fetch_shop_by_id(shop_id)
-    puts "取得したデータ: #{shop_data.inspect}"
+    #puts "取得したデータ: #{shop_data.inspect}"
     @shop = shop_data.first
   end
 end
